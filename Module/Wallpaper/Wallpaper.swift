@@ -9,15 +9,6 @@ import AppKit
 
 let ImageFormat = ["jpg", "jpeg", "png"]
 
-///获取mac当前桌面壁纸
-func getCurrentWallpaperUrl() throws -> URL? {
-    guard let screen = NSScreen.main else {
-        throw AppError.unableGetCurrentWallpaper
-    }
-
-    return NSWorkspace.shared.desktopImageURL(for: screen)
-}
-
 func setupWallpaperForAllScreen(_ url: URL) throws {
     guard try isFileExisted(at: url) else {
         throw AppError.unableGetTodayWallpaper
@@ -41,14 +32,4 @@ func getTodayWallpaperUrl() throws -> URL? {
     }
 
     return todayWallpaperUrl
-}
-
-func downloadWallpaper(_ url: String, target: URL) async throws {
-    let data = try await ApiRequest(url).getDate()
-
-    guard let image = NSImage(data: data), image.isValid else {
-        throw URLError(.cannotDecodeContentData)
-    }
-
-    try data.write(to: target, options: .atomic)
 }

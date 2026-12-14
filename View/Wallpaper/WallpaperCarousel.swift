@@ -9,9 +9,9 @@ import AppKit
 import SwiftUI
 
 struct WallpaperCarousel: View {
+    let image: NSImage
     let url: URL
     let title: String
-
     @State private var hovering = false
 
     private func setupWallpaperButton() -> some View {
@@ -20,7 +20,6 @@ struct WallpaperCarousel: View {
         let licecycle = Lifecycle<Void>(
             onSuccess: {
                 Task {
-                    let title = "「" + getFileName(url) + "」"
                     try? await notification.send(title: title, body: "设置成功")
                 }
             },
@@ -91,13 +90,12 @@ struct WallpaperCarousel: View {
     }
 
     var body: some View {
-        if let nsImage = NSImage(contentsOf: url) {
-            Image(nsImage: nsImage)
-                .resizable()
-                .scaledToFit()
-                .clipShape(RoundedRectangle(cornerRadius: 5))
-                .overlay { wallpaperButtonGroup().padding(8) }
-                .onHover { isHovering in hovering = isHovering }
-        }
+        Image(nsImage: image)
+            .resizable()
+            .scaledToFit()
+            .clipShape(RoundedRectangle(cornerRadius: 5))
+            .overlay { wallpaperButtonGroup().padding(8) }
+            .onHover { isHovering in hovering = isHovering }
+
     }
 }

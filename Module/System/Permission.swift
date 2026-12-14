@@ -65,11 +65,10 @@ final class PermissionManager {
 }
 
 func RequirePermissions() async {
-    PermissionManager.shared
-        .register(
-            PermissionApplicant.notification,
-            permission: NotificationManager.shared
-        )
+    await PermissionManager.shared.register(
+        PermissionApplicant.notification,
+        permission: NotificationManager.shared
+    )
 
     await PermissionManager.shared.requireAllPermissions()
 }

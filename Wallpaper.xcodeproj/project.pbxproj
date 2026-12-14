@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		AC8334D130D04E9E00B72619 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = AC8334CF30D04E9400B72619 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		AC54DA0F30BDA5EE00DA7BD1 /* Wallpaper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wallpaper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC8334CF30D04E9400B72619 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -46,6 +51,7 @@
 				ACE86589308B3526005E8E65 /* View */,
 				AC971DD7308B5E33002D5854 /* Model */,
 				AC54DA0F30BDA5EE00DA7BD1 /* Wallpaper.app */,
+				AC8334CF30D04E9400B72619 /* .gitignore */,
 			);
 			sourceTree = "<group>";
 		};
@@ -115,6 +121,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AC8334D130D04E9E00B72619 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -20,6 +20,7 @@ func getTodayDirectory() throws -> URL {
     return directory.appending(path: date, directoryHint: .isDirectory)
 }
 
+@discardableResult
 func createTodayDirectory() throws -> URL {
     let todayDirectory = try getTodayDirectory()
     try createDirectory(todayDirectory)
