@@ -96,6 +96,5 @@ struct WallpaperCarousel: View {
             .clipShape(RoundedRectangle(cornerRadius: 5))
             .overlay { wallpaperButtonGroup().padding(8) }
             .onHover { isHovering in hovering = isHovering }
-
     }
 }

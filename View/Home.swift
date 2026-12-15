@@ -1,5 +1,5 @@
 //
-//  TodayWallpaperView.swift
+//  Home.swift
 //  Wallpaper
 //
 //  Created by moyanxinxu on 2026/10/23.
@@ -11,6 +11,7 @@ import SwiftUI
 internal import UniformTypeIdentifiers
 
 private enum ViewState {
+    case idle
     case waitNetwork
     case loading
     case downloading(id: UUID, title: String, progress: Double)
@@ -19,16 +20,16 @@ private enum ViewState {
     case failed
 }
 
-struct TodayWallpaperView: View {
+struct Home: View {
     private let provider = BingProvider()
 
-    @State private var state: ViewState = .loading
+    @State private var state: ViewState = .idle
     @State private var eventChan: AnyCancellable?
 
     var body: some View {
         VStack {
             switch state {
-            case .loading:
+            case .idle, .loading:
                 WallpaperDownloadProgress(progress: nil, title: nil)
 
             case .downloading(_, let title, let progress):
@@ -47,6 +48,7 @@ struct TodayWallpaperView: View {
                         }
 
                         Button("重试", systemImage: "goforward") {
+                            Task { await retryWallpaper() }
                         }
                         .buttonStyle(.borderedProminent)
                     }
@@ -181,12 +183,7 @@ struct TodayWallpaperView: View {
 
     private func loadWallpaper() async {
         let lifecycle = Lifecycle<Void>(
-            onMutate: {
-                state = .loading
-            },
-            onError: { _ in
-                state = .failed
-            }
+            onError: { _ in state = .failed}
         )
 
         await lifecycle.invoke {
@@ -198,6 +195,8 @@ struct TodayWallpaperView: View {
                 stepAtHavingWallpaperCache(url)
                 return
             }
+            
+            state = .loading
 
             // 检查网络状态
             let wifiReady = await NetworkManager.shared.isWifiReady()
@@ -215,5 +214,5 @@ struct TodayWallpaperView: View {
 }
 
 #Preview {
-    TodayWallpaperView()
+    Home()
 }
