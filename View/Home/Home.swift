@@ -10,9 +10,11 @@ import SwiftUI
 struct Home: View {
     var body: some View {
         TodayWallpaperView()
+            .aspectRatio(16.0 / 9.0, contentMode: .fit)
+            .frame(minWidth: 256, minHeight: 144)
     }
 }
 
 #Preview {
-    Home().frame(width: 256, height: 256)
+    Home()
 }
